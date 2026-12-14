@@ -10,7 +10,7 @@ No dependencies. Requires Node 18+.
 node server.js
 ```
 
-Open http://127.0.0.1:2610 to see the code. Click the code to copy it. Use the top-right button to switch light/dark (follows the system by default).
+Open http://localhost:2610 to see the code. Click the code to copy it. Use the top-right button to switch light/dark (follows the system by default).
 
 ## Run with PM2
 
@@ -63,7 +63,7 @@ Keep `.secret` out of git. Change the API key for anything beyond a demo.
 `POST /api/verify` is for the vessel app backend. It needs the `x-api-key` header.
 
 ```bash
-curl -X POST http://127.0.0.1:2610/api/verify \
+curl -X POST http://localhost:2610/api/verify \
   -H "x-api-key: dev-2fa-key-change-me" \
   -H "content-type: application/json" \
   -d '{"code":"154732"}'
@@ -80,7 +80,7 @@ In `nuxt.config.ts`:
 
 ```ts
 runtimeConfig: {
-  twoFaUrl: "http://127.0.0.1:2610",
+  twoFaUrl: "http://localhost:2610",
   twoFaApiKey: "dev-2fa-key-change-me",
 }
 ```
