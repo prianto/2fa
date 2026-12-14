@@ -18,7 +18,7 @@ function loadEnv(file) {
 module.exports = {
   apps: [
     {
-      name: "2fapp",
+      name: "2fa",
       script: "server.js",
       cwd: __dirname,
       instances: 1, // keep at 1: replay protection is in memory
