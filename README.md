@@ -12,6 +12,35 @@ node server.js
 
 Open http://127.0.0.1:4000 to see the code. Click the code to copy it. Use the top-right button to switch light/dark (follows the system by default).
 
+## Run with PM2
+
+From inside the simple-2fa-app folder, with .env next to ecosystem.config.cjs:
+
+```
+npm i -g pm2                      # once, if pm2 isn't installed
+pm2 start ecosystem.config.cjs
+```
+
+You don't need to pass the env file. The config reads .env by itself when PM2 starts.
+
+Useful commands:
+
+```
+pm2 status                                     # check it's online
+pm2 logs simple-2fa-app                        # view logs
+pm2 reload simple-2fa-app --update-env         # after editing .env
+pm2 restart simple-2fa-app                     # plain restart
+pm2 stop simple-2fa-app
+pm2 delete simple-2fa-app                      # remove from PM2
+```
+
+To start it automatically when the machine boots:
+
+```
+pm2 save
+pm2 startup        # run the command it prints (on Windows, use pm2-installer or Task Scheduler instead)
+```
+
 ## Settings (environment variables)
 
 | Variable         | Default                 | Purpose                                                                 |
