@@ -1,5 +1,5 @@
 {
-  "name": "simple-2fa-app",
+  "name": "2fapp",
   "version": "1.0.0",
   "description": "Rotating 6-digit TOTP code display and verify API for the vessel app",
   "type": "module",
