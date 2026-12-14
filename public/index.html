@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>🛡️ VTFMS Authenticator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // apply the saved theme before first paint (no flash)
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark")
+          document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <button
+      id="theme"
+      class="theme-toggle"
+      title="Toggle light/dark"
+      aria-label="Toggle light/dark mode"
+    >
+      <svg
+        class="sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        />
+      </svg>
+      <svg
+        class="moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+    </button>
+    <main class="card">
+      <p class="label"><b>VTFMS</b><br />Authenticator</p>
+      <button id="code" class="code" title="Click to copy" aria-live="polite">
+        --- ---
+      </button>
+      <div class="timer">
+        <svg viewBox="0 0 36 36" class="ring" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" class="track" />
+          <circle cx="18" cy="18" r="16" class="bar" id="bar" />
+        </svg>
+        <span id="seconds">--</span>
+      </div>
+      <p id="hint" class="hint">Click the code to copy</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
