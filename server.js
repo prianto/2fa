@@ -5,13 +5,29 @@
 import { createServer } from "node:http";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { extname, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { currentCode, verifyCode } from "./totp.js";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const PORT = Number(process.env.PORT) || 2610;
+
+// Load .env next to this file (works on any Node version, handles CRLF and BOM).
+// Variables already set in the environment win; empty values are ignored.
+try {
+  const text = readFileSync(join(ROOT, ".env"), "utf8").replace(/^\uFEFF/, "");
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+    if (!m || line.trim().startsWith("#")) continue;
+    const value = m[2].replace(/^(['"])(.*)\1$/, "$2");
+    if (value !== "" && process.env[m[1]] === undefined)
+      process.env[m[1]] = value;
+  }
+} catch {
+  // no .env file: use real environment variables / defaults
+}
+
+const PORT = Number(process.env.PORT) || 4000;
 const HOST = process.env.HOST || "127.0.0.1";
 const API_KEY = process.env.TWO_FA_API_KEY || "dev-2fa-key-change-me";
 
